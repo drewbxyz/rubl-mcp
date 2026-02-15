@@ -1,0 +1,21 @@
+---
+source: src/content.rs
+expression: with_parent()
+---
+{
+  "bounds": null,
+  "result": "North Carolina",
+  "code": "US-NC",
+  "type": "subnational1",
+  "parent": {
+    "bounds": null,
+    "result": "United States",
+    "code": "US",
+    "type": "country",
+    "parent": null,
+    "longitude": -98.0,
+    "latitude": 39.0
+  },
+  "longitude": -79.0,
+  "latitude": 36.0
+}

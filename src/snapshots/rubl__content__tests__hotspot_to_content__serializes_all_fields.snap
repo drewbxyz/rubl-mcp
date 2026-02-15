@@ -1,0 +1,21 @@
+---
+source: src/content.rs
+expression: all_fields()
+---
+{
+  "locId": "L123456",
+  "locName": "Test Hotspot",
+  "lat": 35.9132,
+  "lng": -79.0558,
+  "countryCode": "US",
+  "countryName": "United States",
+  "subnational1Code": "US-NC",
+  "subnational1Name": "North Carolina",
+  "subnational2Code": "US-NC-067",
+  "subnational2Name": "Durham",
+  "isHotspot": true,
+  "hierarchicalName": "Test Hotspot, Durham, NC, US",
+  "latestObsDt": "2023-05-15",
+  "numSpeciesAllTime": 150,
+  "numChecklistsAllTime": 500
+}

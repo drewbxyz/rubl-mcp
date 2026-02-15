@@ -1,0 +1,21 @@
+---
+source: src/content.rs
+expression: missing_optional()
+---
+{
+  "locId": "L123456",
+  "locName": "Test Hotspot",
+  "lat": 35.9132,
+  "lng": -79.0558,
+  "countryCode": "US",
+  "countryName": null,
+  "subnational1Code": "US-NC",
+  "subnational1Name": null,
+  "subnational2Code": null,
+  "subnational2Name": null,
+  "isHotspot": null,
+  "hierarchicalName": null,
+  "latestObsDt": null,
+  "numSpeciesAllTime": null,
+  "numChecklistsAllTime": null
+}

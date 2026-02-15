@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::api::endpoint::Endpoint;
 
+/// Geographic hierarchy level in the eBird region system.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub(crate) enum RegionType {
@@ -55,6 +56,7 @@ impl Endpoint for GetSubRegionsRequest {
     }
 }
 
+/// Geographic bounding box for a region (min/max longitude and latitude).
 #[derive(Debug, Serialize, Deserialize)]
 pub(crate) struct Bounds {
     #[serde(rename = "minX")]
@@ -67,6 +69,7 @@ pub(crate) struct Bounds {
     pub(crate) max_y: f64,
 }
 
+/// Metadata for an eBird region, including its code, type, bounds, and optional parent.
 #[derive(Debug, Serialize, Deserialize)]
 pub(crate) struct RegionInfo {
     pub(crate) bounds: Option<Bounds>,
@@ -79,6 +82,7 @@ pub(crate) struct RegionInfo {
     pub(crate) latitude: f64,
 }
 
+/// A child region within an eBird region hierarchy (e.g., a county within a state).
 #[derive(Debug, Serialize, Deserialize)]
 pub(crate) struct SubRegion {
     pub(crate) code: String,

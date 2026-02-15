@@ -24,6 +24,12 @@ impl ApiClient {
     }
 
     /// Sends an API request and deserializes the response.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ApiError::Network`] if the request fails to send,
+    /// [`ApiError::HttpError`] if the server returns a non-2xx status,
+    /// or [`ApiError::Deserialization`] if the response body cannot be parsed.
     pub(crate) async fn send<E: Endpoint>(&self, endpoint: &E) -> Result<E::Response, ApiError> {
         let url = format!("{}/{}", BASE_URL, endpoint.path());
         let mut request = self.http.request(E::METHOD, url);

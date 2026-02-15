@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::api::endpoint::Endpoint;
 
+/// A single bird sighting from the eBird observation feed.
 #[expect(
     clippy::struct_field_names,
     reason = "field names match eBird API response keys"
@@ -27,7 +28,7 @@ pub(crate) struct Observation {
     pub(crate) longitude: Option<f64>,
 }
 
-// Type alias for notable/rare birds (same structure, semantically distinct).
+/// Type alias for notable/rare birds (same structure, semantically distinct).
 pub(crate) type RareBird = Observation;
 
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]

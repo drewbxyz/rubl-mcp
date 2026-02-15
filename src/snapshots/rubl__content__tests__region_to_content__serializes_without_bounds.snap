@@ -1,0 +1,13 @@
+---
+source: src/content.rs
+expression: without_bounds()
+---
+{
+  "bounds": null,
+  "result": "United States",
+  "code": "US",
+  "type": "country",
+  "parent": null,
+  "longitude": -98.0,
+  "latitude": 39.0
+}

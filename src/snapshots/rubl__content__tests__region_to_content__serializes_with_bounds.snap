@@ -1,0 +1,18 @@
+---
+source: src/content.rs
+expression: with_bounds()
+---
+{
+  "bounds": {
+    "minX": -79.5,
+    "maxX": -78.5,
+    "minY": 35.5,
+    "maxY": 36.5
+  },
+  "result": "North Carolina",
+  "code": "US-NC",
+  "type": "subnational1",
+  "parent": null,
+  "longitude": -79.0,
+  "latitude": 36.0
+}

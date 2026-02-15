@@ -1,5 +1,6 @@
 use thiserror::Error;
 
+/// Errors that can occur when communicating with the eBird API.
 #[derive(Debug, Error)]
 pub(crate) enum ApiError {
     /// HTTP error with response body (often contains helpful API error messages).
@@ -9,12 +10,15 @@ pub(crate) enum ApiError {
         body: String,
     },
 
+    /// The request could not be sent (DNS failure, timeout, connection refused).
     #[error("Network error: {0}")]
     Network(reqwest::Error),
 
+    /// The API returned valid HTTP but the body did not match the expected schema.
     #[error("Failed to deserialize API response: {0}")]
     Deserialization(reqwest::Error),
 
+    /// Query parameters could not be serialized before sending the request.
     #[error("Failed to serialize request parameters: {0}")]
     Serialization(#[from] serde_json::Error),
 }

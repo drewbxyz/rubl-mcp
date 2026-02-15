@@ -1,0 +1,14 @@
+---
+source: src/content.rs
+expression: all_fields()
+---
+{
+  "comName": "Barn Swallow",
+  "sciName": "Hirundo rustica",
+  "locName": "My Backyard",
+  "obsDt": "2023-05-15 10:30",
+  "howMany": 3,
+  "locId": "L123456",
+  "lat": 35.9132,
+  "lng": -79.0558
+}

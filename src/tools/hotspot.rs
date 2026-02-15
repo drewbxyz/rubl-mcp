@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::api::endpoint::Endpoint;
 
+/// An eBird hotspot with location details and optional activity statistics.
 #[expect(
     clippy::struct_field_names,
     reason = "field names match eBird API response keys"

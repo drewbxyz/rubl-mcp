@@ -1,0 +1,26 @@
+---
+source: src/content.rs
+expression: sample_vec()
+---
+[
+  {
+    "comName": "Barn Swallow",
+    "sciName": "Hirundo rustica",
+    "locName": "Location 1",
+    "obsDt": "2023-05-15 10:30",
+    "howMany": 3,
+    "locId": null,
+    "lat": null,
+    "lng": null
+  },
+  {
+    "comName": "Eastern Bluebird",
+    "sciName": "Sialia sialis",
+    "locName": "Location 2",
+    "obsDt": "2023-05-15 11:00",
+    "howMany": 1,
+    "locId": null,
+    "lat": null,
+    "lng": null
+  }
+]
