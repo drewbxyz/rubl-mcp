@@ -44,10 +44,7 @@ fn api_error_to_mcp(error: ApiError) -> McpError {
                     None,
                 )
             } else {
-                McpError::internal_error(
-                    format!("eBird API server error ({status}): {body}"),
-                    None,
-                )
+                McpError::internal_error(format!("eBird API server error ({status}): {body}"), None)
             }
         }
         ApiError::Network(e) => {

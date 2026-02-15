@@ -15,7 +15,7 @@ pub(crate) enum RegionType {
 pub(crate) struct GetRegionInfoRequest {
     #[serde(skip_serializing)]
     #[schemars(description = "eBird region code (e.g., US-NC)")]
-    pub(crate)region_code: String,
+    pub(crate) region_code: String,
 }
 
 impl Endpoint for GetRegionInfoRequest {
@@ -37,7 +37,7 @@ impl Endpoint for GetRegionInfoRequest {
 pub(crate) struct GetSubRegionsRequest {
     #[serde(skip_serializing)]
     #[schemars(description = "eBird region code (e.g., US-NC)")]
-    pub(crate)region_code: String,
+    pub(crate) region_code: String,
 }
 
 impl Endpoint for GetSubRegionsRequest {
@@ -58,31 +58,31 @@ impl Endpoint for GetSubRegionsRequest {
 #[derive(Debug, Serialize, Deserialize)]
 pub(crate) struct Bounds {
     #[serde(rename = "minX")]
-    pub(crate)min_x: f64,
+    pub(crate) min_x: f64,
     #[serde(rename = "maxX")]
-    pub(crate)max_x: f64,
+    pub(crate) max_x: f64,
     #[serde(rename = "minY")]
-    pub(crate)min_y: f64,
+    pub(crate) min_y: f64,
     #[serde(rename = "maxY")]
-    pub(crate)max_y: f64,
+    pub(crate) max_y: f64,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
 pub(crate) struct RegionInfo {
-    pub(crate)bounds: Option<Bounds>,
-    pub(crate)result: String,
-    pub(crate)code: String,
+    pub(crate) bounds: Option<Bounds>,
+    pub(crate) result: String,
+    pub(crate) code: String,
     #[serde(rename = "type")]
-    pub(crate)region_type: RegionType,
-    pub(crate)parent: Option<Box<RegionInfo>>,
-    pub(crate)longitude: f64,
-    pub(crate)latitude: f64,
+    pub(crate) region_type: RegionType,
+    pub(crate) parent: Option<Box<RegionInfo>>,
+    pub(crate) longitude: f64,
+    pub(crate) latitude: f64,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
 pub(crate) struct SubRegion {
-    pub(crate)code: String,
-    pub(crate)name: String,
+    pub(crate) code: String,
+    pub(crate) name: String,
 }
 
 #[cfg(test)]

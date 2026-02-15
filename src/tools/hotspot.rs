@@ -3,51 +3,54 @@ use serde::{Deserialize, Serialize};
 
 use crate::api::endpoint::Endpoint;
 
-#[expect(clippy::struct_field_names, reason = "field names match eBird API response keys")]
+#[expect(
+    clippy::struct_field_names,
+    reason = "field names match eBird API response keys"
+)]
 #[derive(Debug, Serialize, Deserialize)]
 pub(crate) struct Hotspot {
     #[serde(rename = "locId")]
-    pub(crate)location_id: String,
+    pub(crate) location_id: String,
     #[serde(rename = "locName")]
-    pub(crate)name: String,
+    pub(crate) name: String,
     #[serde(rename = "lat")]
-    pub(crate)latitude: f64,
+    pub(crate) latitude: f64,
     #[serde(rename = "lng")]
-    pub(crate)longitude: f64,
+    pub(crate) longitude: f64,
     #[serde(rename = "countryCode")]
-    pub(crate)country_code: String,
+    pub(crate) country_code: String,
     #[serde(rename = "countryName")]
-    pub(crate)country_name: Option<String>,
+    pub(crate) country_name: Option<String>,
     #[serde(rename = "subnational1Code")]
-    pub(crate)subnational1_code: String,
+    pub(crate) subnational1_code: String,
     #[serde(rename = "subnational1Name")]
-    pub(crate)subnational1_name: Option<String>,
+    pub(crate) subnational1_name: Option<String>,
     #[serde(rename = "subnational2Code")]
-    pub(crate)subnational2_code: Option<String>,
+    pub(crate) subnational2_code: Option<String>,
     #[serde(rename = "subnational2Name")]
-    pub(crate)subnational2_name: Option<String>,
+    pub(crate) subnational2_name: Option<String>,
     #[serde(rename = "isHotspot")]
-    pub(crate)is_hotspot: Option<bool>,
+    pub(crate) is_hotspot: Option<bool>,
     #[serde(rename = "hierarchicalName")]
-    pub(crate)hierarchical_name: Option<String>,
+    pub(crate) hierarchical_name: Option<String>,
     #[serde(rename = "latestObsDt")]
-    pub(crate)latest_observation_date: Option<String>,
+    pub(crate) latest_observation_date: Option<String>,
     #[serde(rename = "numSpeciesAllTime")]
-    pub(crate)num_species_all_time: Option<u32>,
+    pub(crate) num_species_all_time: Option<u32>,
     #[serde(rename = "numChecklistsAllTime")]
-    pub(crate)num_checklists_all_time: Option<u32>,
+    pub(crate) num_checklists_all_time: Option<u32>,
 }
 
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 pub(crate) struct FetchRegionHotspotsRequest {
     #[serde(skip_serializing)]
     #[schemars(description = "eBird region code (e.g., US-NC)")]
-    pub(crate)region_code: String,
+    pub(crate) region_code: String,
     #[schemars(
         description = "Only fetch hotspots visited up to back days ago",
         range(min = 1, max = 30)
     )]
-    pub(crate)back: Option<u32>,
+    pub(crate) back: Option<u32>,
 }
 
 impl Endpoint for FetchRegionHotspotsRequest {
@@ -72,16 +75,16 @@ impl Endpoint for FetchRegionHotspotsRequest {
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 pub(crate) struct FetchNearbyHotspotsRequest {
     #[schemars(description = "Latitude")]
-    pub(crate)lat: f64,
+    pub(crate) lat: f64,
     #[schemars(description = "Longitude")]
-    pub(crate)lng: f64,
+    pub(crate) lng: f64,
     #[schemars(description = "Radius in kilometers", range(min = 0, max = 500))]
-    pub(crate)dist: Option<f64>,
+    pub(crate) dist: Option<f64>,
     #[schemars(
         description = "Only fetch hotspots visited up to back days ago",
         range(min = 1, max = 30)
     )]
-    pub(crate)back: Option<u32>,
+    pub(crate) back: Option<u32>,
 }
 
 impl Endpoint for FetchNearbyHotspotsRequest {
@@ -107,7 +110,7 @@ impl Endpoint for FetchNearbyHotspotsRequest {
 pub(crate) struct FetchHotspotInfoRequest {
     #[serde(skip_serializing)]
     #[schemars(description = "eBird hotspot location ID (e.g., L123456)")]
-    pub(crate)loc_id: String,
+    pub(crate) loc_id: String,
 }
 
 impl Endpoint for FetchHotspotInfoRequest {
