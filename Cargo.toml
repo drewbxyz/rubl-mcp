@@ -29,7 +29,7 @@ push = true
 publish = true
 # Update manifest.json version to match Cargo.toml
 pre-release-replacements = [
-  { file = "manifest.json", search = "\"version\": \".*\"", replace = "\"version\": \"{{version}}\"" },
+  { file = "manifest.json", search = "\"version\": \".*\"", replace = "\"version\": \"{{version}}\"", prerelease = true },
 ]
 
 [dependencies]
