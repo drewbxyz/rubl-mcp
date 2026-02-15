@@ -1,6 +1,6 @@
 [package]
 name = "rubl"
-version = "0.1.0-alpha.9"
+version = "0.1.0-alpha.10"
 edition = "2024"
 description = "eBird API MCP server — Model Context Protocol server for eBird hotspots, regions, and rare bird data"
 license = "MIT"
