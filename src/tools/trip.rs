@@ -19,7 +19,7 @@
 /// assert!(guidelines.contains("Time of Day"));
 /// assert!(guidelines.contains("Location Sequencing"));
 /// ```
-pub fn get_trip_planning_guidelines() -> &'static str {
+pub(crate) fn get_trip_planning_guidelines() -> &'static str {
     r"# Birding Trip Planning Guidelines
 
 ## Time of Day Considerations

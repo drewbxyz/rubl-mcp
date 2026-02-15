@@ -22,7 +22,7 @@ use crate::{
 };
 
 #[derive(Clone)]
-pub struct RublClient {
+pub(crate) struct RublClient {
     tool_router: ToolRouter<Self>,
     client: ApiClient,
 }
@@ -64,7 +64,7 @@ fn api_error_to_mcp(error: ApiError) -> McpError {
 
 #[tool_router]
 impl RublClient {
-    pub fn new(api_key: String) -> Self {
+    pub(crate) fn new(api_key: String) -> Self {
         Self {
             tool_router: Self::tool_router(),
             client: ApiClient::new(api_key),

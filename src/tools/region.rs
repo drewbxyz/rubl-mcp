@@ -5,17 +5,17 @@ use crate::api::endpoint::Endpoint;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
-pub enum RegionType {
+pub(crate) enum RegionType {
     Country,
     Subnational1,
     Subnational2,
 }
 
 #[derive(Debug, serde::Deserialize, schemars::JsonSchema)]
-pub struct GetRegionInfoRequest {
+pub(crate) struct GetRegionInfoRequest {
     #[serde(skip_serializing)]
     #[schemars(description = "eBird region code (e.g., US-NC)")]
-    pub region_code: String,
+    pub(crate)region_code: String,
 }
 
 impl Endpoint for GetRegionInfoRequest {
@@ -34,10 +34,10 @@ impl Endpoint for GetRegionInfoRequest {
 }
 
 #[derive(Debug, serde::Deserialize, schemars::JsonSchema)]
-pub struct GetSubRegionsRequest {
+pub(crate) struct GetSubRegionsRequest {
     #[serde(skip_serializing)]
     #[schemars(description = "eBird region code (e.g., US-NC)")]
-    pub region_code: String,
+    pub(crate)region_code: String,
 }
 
 impl Endpoint for GetSubRegionsRequest {
@@ -56,33 +56,33 @@ impl Endpoint for GetSubRegionsRequest {
 }
 
 #[derive(Debug, Serialize, Deserialize)]
-pub struct Bounds {
+pub(crate) struct Bounds {
     #[serde(rename = "minX")]
-    pub min_x: f64,
+    pub(crate)min_x: f64,
     #[serde(rename = "maxX")]
-    pub max_x: f64,
+    pub(crate)max_x: f64,
     #[serde(rename = "minY")]
-    pub min_y: f64,
+    pub(crate)min_y: f64,
     #[serde(rename = "maxY")]
-    pub max_y: f64,
+    pub(crate)max_y: f64,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
-pub struct RegionInfo {
-    pub bounds: Option<Bounds>,
-    pub result: String,
-    pub code: String,
+pub(crate) struct RegionInfo {
+    pub(crate)bounds: Option<Bounds>,
+    pub(crate)result: String,
+    pub(crate)code: String,
     #[serde(rename = "type")]
-    pub region_type: RegionType,
-    pub parent: Option<Box<RegionInfo>>,
-    pub longitude: f64,
-    pub latitude: f64,
+    pub(crate)region_type: RegionType,
+    pub(crate)parent: Option<Box<RegionInfo>>,
+    pub(crate)longitude: f64,
+    pub(crate)latitude: f64,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
-pub struct SubRegion {
-    pub code: String,
-    pub name: String,
+pub(crate) struct SubRegion {
+    pub(crate)code: String,
+    pub(crate)name: String,
 }
 
 #[cfg(test)]

@@ -5,38 +5,38 @@ use crate::api::endpoint::Endpoint;
 
 #[expect(clippy::struct_field_names, reason = "field names match eBird API response keys")]
 #[derive(Debug, Serialize, Deserialize)]
-pub struct Observation {
+pub(crate) struct Observation {
     #[serde(rename = "comName")]
-    pub common_name: String,
+    pub(crate)common_name: String,
     #[serde(rename = "sciName")]
-    pub scientific_name: String,
+    pub(crate)scientific_name: String,
     #[serde(rename = "locName")]
-    pub location: String,
+    pub(crate)location: String,
     #[serde(rename = "obsDt")]
-    pub observation_date: String,
+    pub(crate)observation_date: String,
     #[serde(rename = "howMany", default)]
-    pub count: Option<u32>,
+    pub(crate)count: Option<u32>,
     #[serde(rename = "locId", default)]
-    pub location_id: Option<String>,
+    pub(crate)location_id: Option<String>,
     #[serde(rename = "lat", default)]
-    pub latitude: Option<f64>,
+    pub(crate)latitude: Option<f64>,
     #[serde(rename = "lng", default)]
-    pub longitude: Option<f64>,
+    pub(crate)longitude: Option<f64>,
 }
 
 // Type alias for notable/rare birds (same structure, semantically distinct).
-pub type RareBird = Observation;
+pub(crate) type RareBird = Observation;
 
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
-pub struct FetchRegionRecentRequest {
+pub(crate) struct FetchRegionRecentRequest {
     #[serde(skip_serializing)]
     #[schemars(description = "eBird region code (e.g., US-NC)")]
-    pub region_code: String,
+    pub(crate)region_code: String,
     #[schemars(
         description = "Number of days back to fetch observations",
         range(min = 1, max = 30)
     )]
-    pub back: Option<u32>,
+    pub(crate)back: Option<u32>,
 }
 
 impl Endpoint for FetchRegionRecentRequest {
@@ -55,16 +55,16 @@ impl Endpoint for FetchRegionRecentRequest {
 }
 
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
-pub struct FetchGeoRecentRequest {
+pub(crate) struct FetchGeoRecentRequest {
     #[schemars(description = "Latitude")]
-    pub lat: f64,
+    pub(crate)lat: f64,
     #[schemars(description = "Longitude")]
-    pub lng: f64,
+    pub(crate)lng: f64,
     #[schemars(
         description = "Number of days back to fetch observations",
         range(min = 1, max = 30)
     )]
-    pub back: Option<u32>,
+    pub(crate)back: Option<u32>,
 }
 
 impl Endpoint for FetchGeoRecentRequest {
@@ -83,15 +83,15 @@ impl Endpoint for FetchGeoRecentRequest {
 }
 
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
-pub struct FetchNotableRecentRequest {
+pub(crate) struct FetchNotableRecentRequest {
     #[serde(skip_serializing)]
     #[schemars(description = "eBird region code (e.g., US-NC)")]
-    pub region_code: String,
+    pub(crate)region_code: String,
     #[schemars(
         description = "Number of days back to fetch notable observations",
         range(min = 1, max = 30)
     )]
-    pub back: Option<u32>,
+    pub(crate)back: Option<u32>,
 }
 
 impl Endpoint for FetchNotableRecentRequest {
@@ -110,18 +110,18 @@ impl Endpoint for FetchNotableRecentRequest {
 }
 
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
-pub struct FetchSpeciesRecentRequest {
+pub(crate) struct FetchSpeciesRecentRequest {
     #[serde(skip_serializing)]
     #[schemars(description = "eBird region code (e.g., US-NC)")]
-    pub region_code: String,
+    pub(crate)region_code: String,
     #[serde(skip_serializing)]
     #[schemars(description = "Species code (e.g., barswa for Barn Swallow)")]
-    pub species_code: String,
+    pub(crate)species_code: String,
     #[schemars(
         description = "Number of days back to fetch observations",
         range(min = 1, max = 30)
     )]
-    pub back: Option<u32>,
+    pub(crate)back: Option<u32>,
 }
 
 impl Endpoint for FetchSpeciesRecentRequest {
@@ -140,24 +140,24 @@ impl Endpoint for FetchSpeciesRecentRequest {
 }
 
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
-pub struct FetchSpeciesNearestRequest {
+pub(crate) struct FetchSpeciesNearestRequest {
     #[serde(skip_serializing)]
     #[schemars(description = "Species code (e.g., barswa for Barn Swallow)")]
-    pub species_code: String,
+    pub(crate)species_code: String,
     #[schemars(description = "Latitude")]
-    pub lat: f64,
+    pub(crate)lat: f64,
     #[schemars(description = "Longitude")]
-    pub lng: f64,
+    pub(crate)lng: f64,
     #[schemars(
         description = "Search radius in kilometers (max 50)",
         range(min = 1, max = 50)
     )]
-    pub dist: Option<u32>,
+    pub(crate)dist: Option<u32>,
     #[schemars(
         description = "Number of days back to search",
         range(min = 1, max = 30)
     )]
-    pub back: Option<u32>,
+    pub(crate)back: Option<u32>,
 }
 
 impl Endpoint for FetchSpeciesNearestRequest {
@@ -176,19 +176,19 @@ impl Endpoint for FetchSpeciesNearestRequest {
 }
 
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
-pub struct FetchHistoricRequest {
+pub(crate) struct FetchHistoricRequest {
     #[serde(skip_serializing)]
     #[schemars(description = "eBird region code (e.g., US-NC)")]
-    pub region_code: String,
+    pub(crate)region_code: String,
     #[serde(skip_serializing)]
     #[schemars(description = "Year (e.g., 2023)")]
-    pub year: u32,
+    pub(crate)year: u32,
     #[serde(skip_serializing)]
     #[schemars(description = "Month (1-12)")]
-    pub month: u32,
+    pub(crate)month: u32,
     #[serde(skip_serializing)]
     #[schemars(description = "Day (1-31)")]
-    pub day: u32,
+    pub(crate)day: u32,
 }
 
 impl Endpoint for FetchHistoricRequest {

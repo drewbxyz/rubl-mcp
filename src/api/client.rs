@@ -15,7 +15,7 @@ const BASE_URL: &str = "https://api.ebird.org/v2";
 /// let client = ApiClient::new("your-api-key");
 /// ```
 #[derive(Clone)]
-pub struct ApiClient {
+pub(crate) struct ApiClient {
     api_key: String,
     http: Client,
 }
@@ -33,7 +33,7 @@ impl ApiClient {
     /// let client = ApiClient::new("your-api-key");
     /// let client = ApiClient::new("your-api-key".to_string());
     /// ```
-    pub fn new(api_key: impl Into<String>) -> Self {
+    pub(crate) fn new(api_key: impl Into<String>) -> Self {
         Self {
             http: Client::new(),
             api_key: api_key.into(),
@@ -52,7 +52,7 @@ impl ApiClient {
     /// # Ok(())
     /// # }
     /// ```
-    pub async fn send<E: Endpoint>(&self, endpoint: &E) -> Result<E::Response, ApiError> {
+    pub(crate) async fn send<E: Endpoint>(&self, endpoint: &E) -> Result<E::Response, ApiError> {
         let url = format!("{}/{}", BASE_URL, endpoint.path());
         let mut request = self.http.request(E::METHOD, url);
         if let Some(fmt) = endpoint.format() {

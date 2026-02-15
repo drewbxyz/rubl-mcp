@@ -1,7 +1,7 @@
 use rmcp::model::Content;
 use toon::encode as toon_encode;
 
-pub trait ToContent {
+pub(crate) trait ToContent {
     fn to_content(&self) -> Result<Content, serde_json::Error>;
 }
 

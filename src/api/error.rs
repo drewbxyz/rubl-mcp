@@ -1,7 +1,7 @@
 use thiserror::Error;
 
 #[derive(Debug, Error)]
-pub enum ApiError {
+pub(crate) enum ApiError {
     /// HTTP error with response body (often contains helpful API error messages).
     #[error("eBird API returned {status}: {body}")]
     HttpError {
