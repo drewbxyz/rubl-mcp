@@ -22,15 +22,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     logging::info("Starting MCP server");
 
-    let service = RublClient::new(api_key).serve(stdio()).await.map_err(|e| {
-        logging::error(format!("Failed to start MCP server: {}", e));
-        e
-    })?;
+    let service = RublClient::new(api_key)
+        .serve(stdio())
+        .await
+        .inspect_err(|e| logging::error(format!("Failed to start MCP server: {e}")))?;
 
-    service.waiting().await.map_err(|e| {
-        logging::error(format!("MCP server error: {}", e));
-        e
-    })?;
+    service
+        .waiting()
+        .await
+        .inspect_err(|e| logging::error(format!("MCP server error: {e}")))?;
 
     logging::info("MCP server shutting down");
 

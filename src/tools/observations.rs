@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::api::endpoint::Endpoint;
 
+#[expect(clippy::struct_field_names, reason = "field names match eBird API response keys")]
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Observation {
     #[serde(rename = "comName")]

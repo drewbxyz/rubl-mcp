@@ -19,8 +19,8 @@
 /// assert!(guidelines.contains("Time of Day"));
 /// assert!(guidelines.contains("Location Sequencing"));
 /// ```
-pub fn get_trip_planning_guidelines() -> String {
-    r#"# Birding Trip Planning Guidelines
+pub fn get_trip_planning_guidelines() -> &'static str {
+    r"# Birding Trip Planning Guidelines
 
 ## Time of Day Considerations
 - **Dawn (30 min before sunrise to 2-3 hours after)**: Peak activity period. Birds are most vocal and active. Prioritize best habitats during this window.
@@ -71,6 +71,5 @@ Present trip plans as:
    - Target species for each location
    - Specific tips or techniques for the habitat
 4. Alternatives/contingencies for weather or unproductive locations
-"#
-    .to_string()
+"
 }

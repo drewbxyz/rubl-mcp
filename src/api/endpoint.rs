@@ -1,6 +1,7 @@
 use reqwest::Method;
 use serde::{Serialize, de::DeserializeOwned};
 
+/// Defines how an API request is built and its response deserialized.
 pub trait Endpoint {
     type Query: Serialize;
     type Response: DeserializeOwned;

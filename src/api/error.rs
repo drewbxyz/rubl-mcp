@@ -33,7 +33,7 @@ mod tests {
                 status: StatusCode::BAD_REQUEST,
                 body: "Invalid region code".into(),
             };
-            let display = format!("{}", error);
+            let display = format!("{error}");
             assert!(display.contains("400"));
             assert!(display.contains("Invalid region code"));
         }
@@ -44,7 +44,7 @@ mod tests {
                 status: StatusCode::NOT_FOUND,
                 body: "Region not found".into(),
             };
-            let display = format!("{}", error);
+            let display = format!("{error}");
             assert!(display.contains("404"));
             assert!(display.contains("Region not found"));
         }
@@ -59,7 +59,7 @@ mod tests {
                 .unwrap_err();
 
             let error = ApiError::Network(reqwest_error);
-            let display = format!("{}", error);
+            let display = format!("{error}");
             assert!(display.contains("Network error"));
         }
 
@@ -68,7 +68,7 @@ mod tests {
             // Create a serialization error by trying to serialize invalid JSON
             let json_error = serde_json::from_str::<serde_json::Value>("{invalid}").unwrap_err();
             let error = ApiError::Serialization(json_error);
-            let display = format!("{}", error);
+            let display = format!("{error}");
             assert!(display.contains("Failed to serialize request parameters"));
         }
 
@@ -78,7 +78,7 @@ mod tests {
                 status: StatusCode::INTERNAL_SERVER_ERROR,
                 body: "Server error occurred".into(),
             };
-            let display = format!("{}", error);
+            let display = format!("{error}");
             assert!(display.contains("500"));
             assert!(display.contains("Server error occurred"));
         }

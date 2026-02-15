@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::api::endpoint::Endpoint;
 
+#[expect(clippy::struct_field_names, reason = "field names match eBird API response keys")]
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Hotspot {
     #[serde(rename = "locId")]
@@ -245,13 +246,15 @@ mod tests {
         }
 
         #[test]
-        fn query_returns_self() {
+        fn query_skips_loc_id_in_serialized_output() {
             let req = FetchHotspotInfoRequest {
                 loc_id: "L123456".into(),
             };
-            // FetchHotspotInfoRequest uses itself as query but with skip_serializing on loc_id
-            let _query = req.query();
-            // This test verifies the query method compiles and returns expected type
+            let serialized = serde_json::to_value(req.query()).unwrap();
+            assert!(
+                serialized.get("loc_id").is_none(),
+                "loc_id should be skipped in serialized query output"
+            );
         }
 
         #[test]

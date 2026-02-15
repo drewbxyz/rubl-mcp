@@ -165,28 +165,37 @@ mod tests {
         use super::*;
 
         #[test]
-        fn serializes_to_lowercase() {
-            let country = RegionType::Country;
-            let serialized = serde_json::to_string(&country).unwrap();
+        fn serializes_country_to_lowercase() {
+            let serialized = serde_json::to_string(&RegionType::Country).unwrap();
             assert_eq!(serialized, "\"country\"");
+        }
 
-            let subnational1 = RegionType::Subnational1;
-            let serialized = serde_json::to_string(&subnational1).unwrap();
+        #[test]
+        fn serializes_subnational1_to_lowercase() {
+            let serialized = serde_json::to_string(&RegionType::Subnational1).unwrap();
             assert_eq!(serialized, "\"subnational1\"");
+        }
 
-            let subnational2 = RegionType::Subnational2;
-            let serialized = serde_json::to_string(&subnational2).unwrap();
+        #[test]
+        fn serializes_subnational2_to_lowercase() {
+            let serialized = serde_json::to_string(&RegionType::Subnational2).unwrap();
             assert_eq!(serialized, "\"subnational2\"");
         }
 
         #[test]
-        fn deserializes_from_lowercase() {
+        fn deserializes_country_from_lowercase() {
             let country: RegionType = serde_json::from_str("\"country\"").unwrap();
             assert_eq!(country, RegionType::Country);
+        }
 
+        #[test]
+        fn deserializes_subnational1_from_lowercase() {
             let subnational1: RegionType = serde_json::from_str("\"subnational1\"").unwrap();
             assert_eq!(subnational1, RegionType::Subnational1);
+        }
 
+        #[test]
+        fn deserializes_subnational2_from_lowercase() {
             let subnational2: RegionType = serde_json::from_str("\"subnational2\"").unwrap();
             assert_eq!(subnational2, RegionType::Subnational2);
         }

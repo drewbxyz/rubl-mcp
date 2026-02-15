@@ -6,19 +6,19 @@
 const PREFIX: &str = "rubl";
 
 pub fn info(message: impl std::fmt::Display) {
-    eprintln!("[{}] {}", PREFIX, message);
+    eprintln!("[{PREFIX}] {message}");
 }
 
 pub fn error(message: impl std::fmt::Display) {
-    eprintln!("[{}] ERROR: {}", PREFIX, message);
+    eprintln!("[{PREFIX}] ERROR: {message}");
 }
 
 // Used by panic hook to capture crashes.
 pub fn panic(message: impl std::fmt::Display) {
-    eprintln!("[{}] PANIC: {}", PREFIX, message);
+    eprintln!("[{PREFIX}] PANIC: {message}");
 }
 
-#[allow(dead_code)]
+#[expect(dead_code, reason = "reserved for future use")]
 pub fn warn(message: impl std::fmt::Display) {
-    eprintln!("[{}] WARN: {}", PREFIX, message);
+    eprintln!("[{PREFIX}] WARN: {message}");
 }

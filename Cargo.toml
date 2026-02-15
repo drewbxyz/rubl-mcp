@@ -15,8 +15,9 @@ nonstandard_style = { level = "deny", priority = -2 }
 
 [lints.clippy]
 all = { level = "deny", priority = 10 }
-perf = { level = "warn", priority = 8 }
 redundant_clone = { level = "deny", priority = 9 }
+perf = { level = "warn", priority = 8 }
+pedantic = { level = "warn", priority = 3 }
 
 # Configuration for cargo-release
 [package.metadata.release]

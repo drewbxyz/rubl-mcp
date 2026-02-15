@@ -1,7 +1,7 @@
 use rmcp::{
     ErrorData as McpError, ServerHandler,
     handler::server::{tool::ToolRouter, wrapper::Parameters},
-    model::*,
+    model::{CallToolResult, Content, ServerCapabilities, ServerInfo},
     tool, tool_handler, tool_router,
 };
 
@@ -33,31 +33,31 @@ pub struct RublClient {
 /// `internal_error`. Logs to stderr for MCP client debugging.
 fn api_error_to_mcp(error: ApiError) -> McpError {
     // Log to stderr for debugging (will appear in MCP client logs)
-    logging::error(format!("API error: {}", error));
+    logging::error(format!("API error: {error}"));
 
     match error {
         ApiError::HttpError { status, body } => {
             if status.is_client_error() {
                 // 4xx = client mistakes (bad region code, invalid params, etc.)
                 McpError::invalid_params(
-                    format!("eBird API request failed ({}): {}", status, body),
+                    format!("eBird API request failed ({status}): {body}"),
                     None,
                 )
             } else {
                 McpError::internal_error(
-                    format!("eBird API server error ({}): {}", status, body),
+                    format!("eBird API server error ({status}): {body}"),
                     None,
                 )
             }
         }
         ApiError::Network(e) => {
-            McpError::internal_error(format!("Failed to connect to eBird API: {}", e), None)
+            McpError::internal_error(format!("Failed to connect to eBird API: {e}"), None)
         }
         ApiError::Deserialization(e) => {
-            McpError::internal_error(format!("Failed to parse eBird API response: {}", e), None)
+            McpError::internal_error(format!("Failed to parse eBird API response: {e}"), None)
         }
         ApiError::Serialization(e) => {
-            McpError::invalid_params(format!("Invalid request parameters: {}", e), None)
+            McpError::invalid_params(format!("Invalid request parameters: {e}"), None)
         }
     }
 }
@@ -83,7 +83,7 @@ impl RublClient {
             .map_err(api_error_to_mcp)?
             .to_content()
             .map_err(|e| {
-                logging::error(format!("Content conversion error: {}", e));
+                logging::error(format!("Content conversion error: {e}"));
                 McpError::internal_error(e.to_string(), None)
             })?;
         Ok(CallToolResult::success(vec![response]))

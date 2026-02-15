@@ -23,7 +23,7 @@ pub struct ApiClient {
 impl ApiClient {
     /// Creates a new API client.
     ///
-    /// Get your API key from: https://ebird.org/api/keygen
+    /// Get your API key from: <https://ebird.org/api/keygen>
     ///
     /// # Examples
     ///
