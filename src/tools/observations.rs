@@ -31,6 +31,7 @@ pub(crate) struct Observation {
 /// Type alias for notable/rare birds (same structure, semantically distinct).
 pub(crate) type RareBird = Observation;
 
+/// Request parameters for fetching recent observations in an eBird region.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 pub(crate) struct FetchRegionRecentRequest {
     #[serde(skip_serializing)]
@@ -58,6 +59,7 @@ impl Endpoint for FetchRegionRecentRequest {
     }
 }
 
+/// Request parameters for fetching recent observations near geographic coordinates.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 pub(crate) struct FetchGeoRecentRequest {
     #[schemars(description = "Latitude")]
@@ -86,6 +88,7 @@ impl Endpoint for FetchGeoRecentRequest {
     }
 }
 
+/// Request parameters for fetching recent notable/rare sightings in an eBird region.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 pub(crate) struct FetchNotableRecentRequest {
     #[serde(skip_serializing)]
@@ -113,6 +116,7 @@ impl Endpoint for FetchNotableRecentRequest {
     }
 }
 
+/// Request parameters for fetching recent observations of a specific species.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 pub(crate) struct FetchSpeciesRecentRequest {
     #[serde(skip_serializing)]
@@ -143,6 +147,7 @@ impl Endpoint for FetchSpeciesRecentRequest {
     }
 }
 
+/// Request parameters for finding nearest observations of a specific species.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 pub(crate) struct FetchSpeciesNearestRequest {
     #[serde(skip_serializing)]
@@ -179,6 +184,7 @@ impl Endpoint for FetchSpeciesNearestRequest {
     }
 }
 
+/// Request parameters for fetching observations on a specific historic date.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 pub(crate) struct FetchHistoricRequest {
     #[serde(skip_serializing)]

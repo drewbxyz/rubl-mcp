@@ -12,6 +12,7 @@ pub(crate) enum RegionType {
     Subnational2,
 }
 
+/// Request parameters for looking up eBird region metadata.
 #[derive(Debug, serde::Deserialize, schemars::JsonSchema)]
 pub(crate) struct GetRegionInfoRequest {
     #[serde(skip_serializing)]
@@ -34,6 +35,7 @@ impl Endpoint for GetRegionInfoRequest {
     }
 }
 
+/// Request parameters for listing subregions under an eBird region.
 #[derive(Debug, serde::Deserialize, schemars::JsonSchema)]
 pub(crate) struct GetSubRegionsRequest {
     #[serde(skip_serializing)]

@@ -31,31 +31,48 @@ mod tests {
     mod display {
         use super::*;
 
-        #[test]
-        fn http_error_includes_status_and_body() {
-            let error = ApiError::HttpError {
-                status: StatusCode::BAD_REQUEST,
-                body: "Invalid region code".into(),
-            };
-            let display = format!("{error}");
-            assert!(display.contains("400"));
-            assert!(display.contains("Invalid region code"));
+        fn bad_request_display() -> String {
+            format!(
+                "{}",
+                ApiError::HttpError {
+                    status: StatusCode::BAD_REQUEST,
+                    body: "Invalid region code".into(),
+                }
+            )
         }
 
         #[test]
-        fn http_error_with_404() {
-            let error = ApiError::HttpError {
-                status: StatusCode::NOT_FOUND,
-                body: "Region not found".into(),
-            };
-            let display = format!("{error}");
-            assert!(display.contains("404"));
-            assert!(display.contains("Region not found"));
+        fn http_400_includes_status_code() {
+            assert!(bad_request_display().contains("400"));
+        }
+
+        #[test]
+        fn http_400_includes_body() {
+            assert!(bad_request_display().contains("Invalid region code"));
+        }
+
+        fn not_found_display() -> String {
+            format!(
+                "{}",
+                ApiError::HttpError {
+                    status: StatusCode::NOT_FOUND,
+                    body: "Region not found".into(),
+                }
+            )
+        }
+
+        #[test]
+        fn http_404_includes_status_code() {
+            assert!(not_found_display().contains("404"));
+        }
+
+        #[test]
+        fn http_404_includes_body() {
+            assert!(not_found_display().contains("Region not found"));
         }
 
         #[tokio::test]
         async fn network_error_includes_message() {
-            // Create a network error by attempting to connect to an invalid domain
             let reqwest_error = reqwest::Client::new()
                 .get("http://invalid-domain-that-does-not-exist-12345.com")
                 .send()
@@ -63,28 +80,34 @@ mod tests {
                 .unwrap_err();
 
             let error = ApiError::Network(reqwest_error);
-            let display = format!("{error}");
-            assert!(display.contains("Network error"));
+            assert!(format!("{error}").contains("Network error"));
         }
 
         #[test]
         fn serialization_error_includes_message() {
-            // Create a serialization error by trying to serialize invalid JSON
             let json_error = serde_json::from_str::<serde_json::Value>("{invalid}").unwrap_err();
             let error = ApiError::Serialization(json_error);
-            let display = format!("{error}");
-            assert!(display.contains("Failed to serialize request parameters"));
+            assert!(format!("{error}").contains("Failed to serialize request parameters"));
+        }
+
+        fn server_error_display() -> String {
+            format!(
+                "{}",
+                ApiError::HttpError {
+                    status: StatusCode::INTERNAL_SERVER_ERROR,
+                    body: "Server error occurred".into(),
+                }
+            )
         }
 
         #[test]
-        fn http_error_with_500() {
-            let error = ApiError::HttpError {
-                status: StatusCode::INTERNAL_SERVER_ERROR,
-                body: "Server error occurred".into(),
-            };
-            let display = format!("{error}");
-            assert!(display.contains("500"));
-            assert!(display.contains("Server error occurred"));
+        fn http_500_includes_status_code() {
+            assert!(server_error_display().contains("500"));
+        }
+
+        #[test]
+        fn http_500_includes_body() {
+            assert!(server_error_display().contains("Server error occurred"));
         }
     }
 }

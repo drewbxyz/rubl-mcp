@@ -42,6 +42,7 @@ pub(crate) struct Hotspot {
     pub(crate) num_checklists_all_time: Option<u32>,
 }
 
+/// Request parameters for fetching hotspots in an eBird region.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 pub(crate) struct FetchRegionHotspotsRequest {
     #[serde(skip_serializing)]
@@ -73,6 +74,7 @@ impl Endpoint for FetchRegionHotspotsRequest {
     }
 }
 
+/// Request parameters for fetching hotspots near geographic coordinates.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 pub(crate) struct FetchNearbyHotspotsRequest {
     #[schemars(description = "Latitude")]
@@ -107,6 +109,7 @@ impl Endpoint for FetchNearbyHotspotsRequest {
     }
 }
 
+/// Request parameters for fetching details of a specific hotspot.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
 pub(crate) struct FetchHotspotInfoRequest {
     #[serde(skip_serializing)]

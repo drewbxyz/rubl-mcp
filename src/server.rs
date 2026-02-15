@@ -21,6 +21,7 @@ use crate::{
     tools::trip,
 };
 
+/// MCP server that exposes eBird API data as tool calls.
 #[derive(Clone)]
 pub(crate) struct RublClient {
     tool_router: ToolRouter<Self>,
@@ -253,65 +254,93 @@ mod tests {
     mod api_error_to_mcp {
         use super::*;
 
-        #[test]
-        fn maps_400_status_to_invalid_params() {
-            let error = ApiError::HttpError {
+        fn bad_request_error() -> McpError {
+            api_error_to_mcp(ApiError::HttpError {
                 status: StatusCode::BAD_REQUEST,
                 body: "Invalid region code".into(),
-            };
-            let mcp_error = api_error_to_mcp(error);
-            // Check that error message contains the status and body
-            assert!(mcp_error.message.contains("400"));
-            assert!(mcp_error.message.contains("Invalid region code"));
+            })
         }
 
         #[test]
-        fn maps_404_status_to_invalid_params() {
-            let error = ApiError::HttpError {
+        fn maps_400_message_includes_status_code() {
+            assert!(bad_request_error().message.contains("400"));
+        }
+
+        #[test]
+        fn maps_400_message_includes_body() {
+            assert!(bad_request_error().message.contains("Invalid region code"));
+        }
+
+        fn not_found_error() -> McpError {
+            api_error_to_mcp(ApiError::HttpError {
                 status: StatusCode::NOT_FOUND,
                 body: "Region not found".into(),
-            };
-            let mcp_error = api_error_to_mcp(error);
-            assert!(mcp_error.message.contains("404"));
-            assert!(mcp_error.message.contains("Region not found"));
+            })
         }
 
         #[test]
-        fn maps_422_status_to_invalid_params() {
-            let error = ApiError::HttpError {
+        fn maps_404_message_includes_status_code() {
+            assert!(not_found_error().message.contains("404"));
+        }
+
+        #[test]
+        fn maps_404_message_includes_body() {
+            assert!(not_found_error().message.contains("Region not found"));
+        }
+
+        fn unprocessable_error() -> McpError {
+            api_error_to_mcp(ApiError::HttpError {
                 status: StatusCode::UNPROCESSABLE_ENTITY,
                 body: "Invalid parameters".into(),
-            };
-            let mcp_error = api_error_to_mcp(error);
-            assert!(mcp_error.message.contains("422"));
-            assert!(mcp_error.message.contains("Invalid parameters"));
+            })
         }
 
         #[test]
-        fn maps_500_status_to_internal_error() {
-            let error = ApiError::HttpError {
+        fn maps_422_message_includes_status_code() {
+            assert!(unprocessable_error().message.contains("422"));
+        }
+
+        #[test]
+        fn maps_422_message_includes_body() {
+            assert!(unprocessable_error().message.contains("Invalid parameters"));
+        }
+
+        fn internal_server_error() -> McpError {
+            api_error_to_mcp(ApiError::HttpError {
                 status: StatusCode::INTERNAL_SERVER_ERROR,
                 body: "Server error".into(),
-            };
-            let mcp_error = api_error_to_mcp(error);
-            assert!(mcp_error.message.contains("500"));
-            assert!(mcp_error.message.contains("Server error"));
+            })
         }
 
         #[test]
-        fn maps_503_status_to_internal_error() {
-            let error = ApiError::HttpError {
+        fn maps_500_message_includes_status_code() {
+            assert!(internal_server_error().message.contains("500"));
+        }
+
+        #[test]
+        fn maps_500_message_includes_body() {
+            assert!(internal_server_error().message.contains("Server error"));
+        }
+
+        fn service_unavailable_error() -> McpError {
+            api_error_to_mcp(ApiError::HttpError {
                 status: StatusCode::SERVICE_UNAVAILABLE,
                 body: "Service unavailable".into(),
-            };
-            let mcp_error = api_error_to_mcp(error);
-            assert!(mcp_error.message.contains("503"));
-            assert!(mcp_error.message.contains("Service unavailable"));
+            })
+        }
+
+        #[test]
+        fn maps_503_message_includes_status_code() {
+            assert!(service_unavailable_error().message.contains("503"));
+        }
+
+        #[test]
+        fn maps_503_message_includes_body() {
+            assert!(service_unavailable_error().message.contains("Service unavailable"));
         }
 
         #[tokio::test]
         async fn network_error_becomes_internal_error() {
-            // Create a network error by attempting to connect to an invalid domain
             let reqwest_error = reqwest::Client::new()
                 .get("http://invalid-domain-that-does-not-exist-12345.com")
                 .send()
@@ -325,7 +354,6 @@ mod tests {
 
         #[test]
         fn serialization_error_becomes_invalid_params() {
-            // Create a serialization error by parsing invalid JSON
             let json_error = serde_json::from_str::<serde_json::Value>("{invalid}").unwrap_err();
             let error = ApiError::Serialization(json_error);
             let mcp_error = api_error_to_mcp(error);
