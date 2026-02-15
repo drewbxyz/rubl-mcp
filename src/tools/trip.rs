@@ -8,17 +8,6 @@
 /// - Species targeting
 /// - Weather considerations
 /// - Itinerary structure
-///
-/// # Examples
-///
-/// ```
-/// use rubl::tools::trip::get_trip_planning_guidelines;
-///
-/// let guidelines = get_trip_planning_guidelines();
-/// assert!(guidelines.contains("Dawn"));
-/// assert!(guidelines.contains("Time of Day"));
-/// assert!(guidelines.contains("Location Sequencing"));
-/// ```
 pub(crate) fn get_trip_planning_guidelines() -> &'static str {
     r"# Birding Trip Planning Guidelines
 

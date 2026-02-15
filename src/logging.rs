@@ -18,7 +18,3 @@ pub(crate) fn panic(message: impl std::fmt::Display) {
     eprintln!("[{PREFIX}] PANIC: {message}");
 }
 
-#[expect(dead_code, reason = "reserved for future use")]
-pub(crate) fn warn(message: impl std::fmt::Display) {
-    eprintln!("[{PREFIX}] WARN: {message}");
-}
