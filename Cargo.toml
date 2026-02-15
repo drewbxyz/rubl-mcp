@@ -26,7 +26,6 @@ tag-name = "v{{version}}"
 tag-prefix = "v"
 push = true
 publish = true
-dev-version = false  # Disable prerelease versions (no -alpha, -beta suffixes)
 # Update manifest.json version to match Cargo.toml
 pre-release-replacements = [
   { file = "manifest.json", search = "\"version\": \".*\"", replace = "\"version\": \"{{version}}\"" },
