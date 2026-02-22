@@ -1,6 +1,7 @@
-use reqwest::Method;
 use serde::{Deserialize, Serialize};
 
+use crate::api::endpoint::impl_endpoint;
+#[cfg(test)]
 use crate::api::endpoint::Endpoint;
 
 /// A single bird sighting from the eBird observation feed.
@@ -44,20 +45,8 @@ pub(crate) struct FetchRegionRecentRequest {
     pub(crate) back: Option<u32>,
 }
 
-impl Endpoint for FetchRegionRecentRequest {
-    type Query = FetchRegionRecentRequest;
-    type Response = Vec<Observation>;
-
-    const METHOD: Method = Method::GET;
-
-    fn path(&self) -> String {
-        format!("data/obs/{}/recent", self.region_code)
-    }
-
-    fn query(&self) -> &Self::Query {
-        self
-    }
-}
+impl_endpoint!(FetchRegionRecentRequest => Vec<Observation>,
+    |self| format!("data/obs/{}/recent", self.region_code));
 
 /// Request parameters for fetching recent observations near geographic coordinates.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
@@ -73,20 +62,8 @@ pub(crate) struct FetchGeoRecentRequest {
     pub(crate) back: Option<u32>,
 }
 
-impl Endpoint for FetchGeoRecentRequest {
-    type Query = FetchGeoRecentRequest;
-    type Response = Vec<Observation>;
-
-    const METHOD: Method = Method::GET;
-
-    fn path(&self) -> String {
-        "data/obs/geo/recent".into()
-    }
-
-    fn query(&self) -> &Self::Query {
-        self
-    }
-}
+impl_endpoint!(FetchGeoRecentRequest => Vec<Observation>,
+    |self| "data/obs/geo/recent".into());
 
 /// Request parameters for fetching recent notable/rare sightings in an eBird region.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
@@ -101,20 +78,8 @@ pub(crate) struct FetchNotableRecentRequest {
     pub(crate) back: Option<u32>,
 }
 
-impl Endpoint for FetchNotableRecentRequest {
-    type Query = FetchNotableRecentRequest;
-    type Response = Vec<RareBird>;
-
-    const METHOD: Method = Method::GET;
-
-    fn path(&self) -> String {
-        format!("data/obs/{}/recent/notable", self.region_code)
-    }
-
-    fn query(&self) -> &Self::Query {
-        self
-    }
-}
+impl_endpoint!(FetchNotableRecentRequest => Vec<RareBird>,
+    |self| format!("data/obs/{}/recent/notable", self.region_code));
 
 /// Request parameters for fetching recent observations of a specific species.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
@@ -132,20 +97,8 @@ pub(crate) struct FetchSpeciesRecentRequest {
     pub(crate) back: Option<u32>,
 }
 
-impl Endpoint for FetchSpeciesRecentRequest {
-    type Query = FetchSpeciesRecentRequest;
-    type Response = Vec<Observation>;
-
-    const METHOD: Method = Method::GET;
-
-    fn path(&self) -> String {
-        format!("data/obs/{}/recent/{}", self.region_code, self.species_code)
-    }
-
-    fn query(&self) -> &Self::Query {
-        self
-    }
-}
+impl_endpoint!(FetchSpeciesRecentRequest => Vec<Observation>,
+    |self| format!("data/obs/{}/recent/{}", self.region_code, self.species_code));
 
 /// Request parameters for finding nearest observations of a specific species.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
@@ -169,20 +122,8 @@ pub(crate) struct FetchSpeciesNearestRequest {
     pub(crate) back: Option<u32>,
 }
 
-impl Endpoint for FetchSpeciesNearestRequest {
-    type Query = FetchSpeciesNearestRequest;
-    type Response = Vec<Observation>;
-
-    const METHOD: Method = Method::GET;
-
-    fn path(&self) -> String {
-        format!("data/nearest/geo/recent/{}", self.species_code)
-    }
-
-    fn query(&self) -> &Self::Query {
-        self
-    }
-}
+impl_endpoint!(FetchSpeciesNearestRequest => Vec<Observation>,
+    |self| format!("data/nearest/geo/recent/{}", self.species_code));
 
 /// Request parameters for fetching observations on a specific historic date.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
@@ -201,23 +142,9 @@ pub(crate) struct FetchHistoricRequest {
     pub(crate) day: u32,
 }
 
-impl Endpoint for FetchHistoricRequest {
-    type Query = ();
-    type Response = Vec<Observation>;
-
-    const METHOD: Method = Method::GET;
-
-    fn path(&self) -> String {
-        format!(
-            "data/obs/{}/historic/{}/{}/{}",
-            self.region_code, self.year, self.month, self.day
-        )
-    }
-
-    fn query(&self) -> &Self::Query {
-        &()
-    }
-}
+impl_endpoint!(FetchHistoricRequest => Vec<Observation>,
+    |self| format!("data/obs/{}/historic/{}/{}/{}", self.region_code, self.year, self.month, self.day),
+    no_query);
 
 #[cfg(test)]
 mod tests {

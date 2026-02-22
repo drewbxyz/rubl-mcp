@@ -1,6 +1,7 @@
-use reqwest::Method;
 use serde::{Deserialize, Serialize};
 
+use crate::api::endpoint::impl_endpoint;
+#[cfg(test)]
 use crate::api::endpoint::Endpoint;
 
 /// An eBird hotspot with location details and optional activity statistics.
@@ -55,24 +56,9 @@ pub(crate) struct FetchRegionHotspotsRequest {
     pub(crate) back: Option<u32>,
 }
 
-impl Endpoint for FetchRegionHotspotsRequest {
-    type Query = FetchRegionHotspotsRequest;
-    type Response = Vec<Hotspot>;
-
-    const METHOD: Method = Method::GET;
-
-    fn path(&self) -> String {
-        format!("ref/hotspot/{}", self.region_code)
-    }
-
-    fn query(&self) -> &Self::Query {
-        self
-    }
-
-    fn format(&self) -> Option<&'static str> {
-        Some("json")
-    }
-}
+impl_endpoint!(FetchRegionHotspotsRequest => Vec<Hotspot>,
+    |self| format!("ref/hotspot/{}", self.region_code),
+    json);
 
 /// Request parameters for fetching hotspots near geographic coordinates.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
@@ -90,24 +76,9 @@ pub(crate) struct FetchNearbyHotspotsRequest {
     pub(crate) back: Option<u32>,
 }
 
-impl Endpoint for FetchNearbyHotspotsRequest {
-    type Query = FetchNearbyHotspotsRequest;
-    type Response = Vec<Hotspot>;
-
-    const METHOD: Method = Method::GET;
-
-    fn path(&self) -> String {
-        "ref/hotspot/geo".into()
-    }
-
-    fn query(&self) -> &Self::Query {
-        self
-    }
-
-    fn format(&self) -> Option<&'static str> {
-        Some("json")
-    }
-}
+impl_endpoint!(FetchNearbyHotspotsRequest => Vec<Hotspot>,
+    |self| "ref/hotspot/geo".into(),
+    json);
 
 /// Request parameters for fetching details of a specific hotspot.
 #[derive(Debug, Serialize, Deserialize, schemars::JsonSchema)]
@@ -117,24 +88,9 @@ pub(crate) struct FetchHotspotInfoRequest {
     pub(crate) loc_id: String,
 }
 
-impl Endpoint for FetchHotspotInfoRequest {
-    type Query = FetchHotspotInfoRequest;
-    type Response = Hotspot;
-
-    const METHOD: Method = Method::GET;
-
-    fn path(&self) -> String {
-        format!("ref/hotspot/info/{}", self.loc_id)
-    }
-
-    fn query(&self) -> &Self::Query {
-        self
-    }
-
-    fn format(&self) -> Option<&'static str> {
-        Some("json")
-    }
-}
+impl_endpoint!(FetchHotspotInfoRequest => Hotspot,
+    |self| format!("ref/hotspot/info/{}", self.loc_id),
+    json);
 
 #[cfg(test)]
 mod tests {

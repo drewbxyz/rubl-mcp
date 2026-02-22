@@ -32,7 +32,7 @@ impl ApiClient {
     /// or [`ApiError::Deserialization`] if the response body cannot be parsed.
     pub(crate) async fn send<E: Endpoint>(&self, endpoint: &E) -> Result<E::Response, ApiError> {
         let url = format!("{}/{}", BASE_URL, endpoint.path());
-        let mut request = self.http.request(E::METHOD, url);
+        let mut request = self.http.get(url);
         if let Some(fmt) = endpoint.format() {
             request = request.query(&[("fmt", fmt)]);
         }

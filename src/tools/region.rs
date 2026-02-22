@@ -1,6 +1,7 @@
-use reqwest::Method;
 use serde::{Deserialize, Serialize};
 
+use crate::api::endpoint::impl_endpoint;
+#[cfg(test)]
 use crate::api::endpoint::Endpoint;
 
 /// Geographic hierarchy level in the eBird region system.
@@ -20,20 +21,9 @@ pub(crate) struct GetRegionInfoRequest {
     pub(crate) region_code: String,
 }
 
-impl Endpoint for GetRegionInfoRequest {
-    type Query = ();
-    type Response = RegionInfo;
-
-    const METHOD: Method = Method::GET;
-
-    fn path(&self) -> String {
-        format!("ref/region/info/{}", self.region_code)
-    }
-
-    fn query(&self) -> &Self::Query {
-        &()
-    }
-}
+impl_endpoint!(GetRegionInfoRequest => RegionInfo,
+    |self| format!("ref/region/info/{}", self.region_code),
+    no_query);
 
 /// Request parameters for listing subregions under an eBird region.
 #[derive(Debug, serde::Deserialize, schemars::JsonSchema)]
@@ -43,20 +33,9 @@ pub(crate) struct GetSubRegionsRequest {
     pub(crate) region_code: String,
 }
 
-impl Endpoint for GetSubRegionsRequest {
-    type Query = ();
-    type Response = Vec<SubRegion>;
-
-    const METHOD: Method = Method::GET;
-
-    fn path(&self) -> String {
-        format!("ref/region/list/subnational2/{}", self.region_code)
-    }
-
-    fn query(&self) -> &Self::Query {
-        &()
-    }
-}
+impl_endpoint!(GetSubRegionsRequest => Vec<SubRegion>,
+    |self| format!("ref/region/list/subnational2/{}", self.region_code),
+    no_query);
 
 /// Geographic bounding box for a region (min/max longitude and latitude).
 #[derive(Debug, Serialize, Deserialize)]
